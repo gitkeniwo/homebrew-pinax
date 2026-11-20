@@ -1,11 +1,11 @@
 cask "pinax" do
-  version "0.3.3"
-  sha256 "c61e0d316cd0e85263fcb82c8b5da59f4b7c1232232beeebec1387ad4fb87a44"
+  version "0.3.4"
+  sha256 "2126b20022341b52e269ffb8adae629e494925756ff300d3c6d2aeb71e4309d1"
 
-  url "https://github.com/gitkeniwo/homebrew-pinax/releases/download/v#{version}/Pinax-#{version}.zip"
+  url "https://github.com/gitkeniwo/pinax/releases/download/v#{version}/Pinax-#{version}.zip"
   name "Pinax"
   desc "Self-hosted image catalog"
-  homepage "https://github.com/gitkeniwo/homebrew-pinax"
+  homepage "https://github.com/gitkeniwo/pinax"
 
   depends_on macos: ">= :sonoma"
 
@@ -19,7 +19,7 @@ cask "pinax" do
       2. Open System Settings › Privacy & Security.
       3. Click "Open Anyway" next to the Pinax message, then confirm.
 
-    Each new version has a new code signature. The first time it reads a
-    backend credential, Keychain asks again; click "Always Allow".
+    The first time Pinax reads a backend credential, Keychain asks for
+    access; click "Always Allow". Updates keep that answer.
   EOS
 end
