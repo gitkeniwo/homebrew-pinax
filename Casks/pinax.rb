@@ -1,6 +1,6 @@
 cask "pinax" do
-  version "0.4.6"
-  sha256 "dcb92623a9ffc035d8b7f1626474bf8bc13884a544a87d83903f055cf0690a4e"
+  version "0.4.7"
+  sha256 "c18c01b20eb3721ca5af061ca8aa305d417255493ea3c9b1029450a4128b661f"
 
   url "https://github.com/gitkeniwo/pinax/releases/download/v#{version}/Pinax-#{version}.zip"
   name "Pinax"
@@ -10,6 +10,48 @@ cask "pinax" do
   depends_on macos: ">= :sonoma"
 
   app "Pinax.app"
+
+  postflight do
+    brew_cli = HOMEBREW_PREFIX/"bin/pinax"
+    managed = brew_cli.exist?
+    cli = managed ? brew_cli : which("pinax")
+
+    if cli.nil?
+      opoo <<~EOS
+        The pinax CLI is not installed. To install the matching version:
+          brew install gitkeniwo/pinax/pinax
+      EOS
+    else
+      cli_ver = begin
+        res = system_command cli, args: ["--version"], print_stderr: false, must_succeed: false
+        res.success? ? res.stdout.strip : nil
+      rescue StandardError
+        nil
+      end
+
+      if cli_ver.nil? || cli_ver.empty?
+        opoo <<~EOS
+          Found pinax CLI at #{cli}, but could not check its version.
+          Pinax.app #{version} expects a matching CLI:
+            brew upgrade gitkeniwo/pinax/pinax
+        EOS
+      elsif cli_ver != version.to_s
+        if managed
+          opoo <<~EOS
+            pinax CLI version #{cli_ver} does not match Pinax.app #{version}.
+            To upgrade:
+              brew upgrade gitkeniwo/pinax/pinax
+          EOS
+        else
+          opoo <<~EOS
+            pinax CLI at #{cli} is version #{cli_ver}, which does not match Pinax.app #{version}.
+            This copy is not managed by Homebrew, so update it manually or install the matching version:
+              brew install gitkeniwo/pinax/pinax
+          EOS
+        end
+      end
+    end
+  end
 
   caveats <<~EOS
     Pinax is not notarized: it has no Apple Developer ID. macOS blocks the
