@@ -1,9 +1,9 @@
 class Pinax < Formula
   desc "Self-hosted image catalog (command-line tool)"
   homepage "https://github.com/gitkeniwo/pinax"
-  url "https://github.com/gitkeniwo/pinax/releases/download/v0.4.9/pinax-cli-0.4.9.zip"
-  version "0.4.9"
-  sha256 "523b90f1ebb75ed49e6f7545a1c8acf83f5349dbef9744ff64702001c62cb67f"
+  url "https://github.com/gitkeniwo/pinax/releases/download/v0.4.10/pinax-cli-0.4.10.zip"
+  version "0.4.10"
+  sha256 "b23ac00e58c4a44405921090ab0744be6042ba36ec87cc2c4414c5f9c0fd50a9"
 
   depends_on macos: :sonoma
 
