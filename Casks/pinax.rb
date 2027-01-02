@@ -1,6 +1,6 @@
 cask "pinax" do
-  version "0.4.11"
-  sha256 "168d585a54b79f317cbcb7d4bfc4015a05a966f7538e590a473bce05b18ca69d"
+  version "0.4.12"
+  sha256 "b7999d5cde51b1f8ccc7bb55b0424dfa769f1ee834c318f164abe4eedf64cdb6"
 
   url "https://github.com/gitkeniwo/pinax/releases/download/v#{version}/Pinax-#{version}.zip"
   name "Pinax"
